@@ -1,7 +1,7 @@
 import logging
 import os
-from moviepy.editor import VideoFileClip, AudioFileClip
-from moviepy.video.fx.all import crop
+from moviepy import VideoFileClip, AudioFileClip
+from moviepy.video.fx import Crop
 
 logger = logging.getLogger("VIDEO_EDITOR")
 
@@ -26,7 +26,7 @@ class VideoEditor:
             # 1. Remove Watermark (Simple Crop)
             # TikTok watermarks are usually at top/bottom. We crop 10% from top and bottom.
             w, h = video.size
-            cropped_video = crop(video, y1=int(h*0.1), y2=int(h*0.9))
+            cropped_video = Crop(video, y1=int(h*0.1), y2=int(h*0.9))
             
             # 2. Replace Audio
             if audio_path and os.path.exists(audio_path):

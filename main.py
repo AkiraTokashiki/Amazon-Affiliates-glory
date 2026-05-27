@@ -1,6 +1,7 @@
 import sys
 import logging
 import asyncio
+import os
 from modules.content_gen import ContentGenerator, AudioGenerator
 from config import Config
 
@@ -13,6 +14,11 @@ try:
 except ImportError as e:
     print(f"[FATAL ERROR] Falta un modulo o archivo: {e}")
     sys.exit(1)
+
+# Crear directorios necesarios antes de configurar logging
+os.makedirs("output/logs", exist_ok=True)
+os.makedirs("output/temp", exist_ok=True)
+os.makedirs("output/final_videos", exist_ok=True)
 
 # Configuracion de Logging (Formato limpio sin emojis)
 logging.basicConfig(
