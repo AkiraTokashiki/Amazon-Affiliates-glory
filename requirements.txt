@@ -1,6 +1,20 @@
+# Browser Automation
 playwright
 beautifulsoup4
+
+# Market Research
 pytrends
 pandas
-python-dotenv
+
+# AI & Content Generation
+google-generativeai
 openai
+
+# Audio Generation
+edge-tts
+
+# Video Editing
+moviepy>=2.0.0
+
+# Environment & Utilities
+python-dotenv

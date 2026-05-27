@@ -1,14 +1,15 @@
 import logging
 import time
 import random
+import os
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 from bs4 import BeautifulSoup
 from config import Config
 
 logger = logging.getLogger(__name__)
 
-# Configuración de Afiliado (Idealmente esto vendría de config.py)
-AMAZON_TAG_DEFAULT = "charo23-21"
+# Configuración de Afiliado desde variable de entorno
+AMAZON_TAG_DEFAULT = os.getenv("AMAZON_AFFILIATE_TAG", "charo23-21")
 
 class AmazonScraper:
     def __init__(self):
